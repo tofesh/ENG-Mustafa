@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة المهندس مصطفى جاسم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f1e3d;
+  --navy-soft:#1a2a4f;
+  --gold:#c8a96a;
+  --gold-light:#e8d4a8;
+  --cream:#f7f3ec;
+  --paper:#fdfbf6;
+  --ink:#1a1a1a;
+  --muted:#6b6b6b;
+  --green:#2d7a4e;
+  --red:#b54545;
+  --border:#e0d8c8;
+  --shadow:0 4px 20px rgba(15,30,61,0.08);
+  --shadow-lg:0 10px 40px rgba(15,30,61,0.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;line-height:1.6;}
+body{
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(200,169,106,0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(15,30,61,0.05) 0%, transparent 40%);
+}
+
+header{
+  background:var(--navy);
+  color:var(--cream);
+  padding:24px 20px 28px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:3px solid var(--gold);
+}
+header::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;bottom:0;
+  background-image:repeating-linear-gradient(45deg,transparent 0,transparent 20px,rgba(200,169,106,0.03) 20px,rgba(200,169,106,0.03) 21px);
+  pointer-events:none;
+}
+.brand{
+  display:flex;align-items:center;gap:14px;
+  max-width:900px;margin:0 auto;
+  position:relative;
+}
+.logo{
+  width:50px;height:50px;
+  background:var(--gold);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Amiri',serif;
+  font-size:28px;font-weight:700;
+  color:var(--navy);
+  box-shadow:0 0 0 3px var(--navy), 0 0 0 4px var(--gold);
+  flex-shrink:0;
+  cursor:pointer;
+}
+.brand-text{flex:1;cursor:pointer;}
+.brand-text h1{
+  font-family:'Amiri',serif;
+  font-size:24px;font-weight:700;
+  letter-spacing:0.5px;
+}
+.brand-text p{
+  font-size:13px;color:var(--gold-light);
+  margin-top:2px;
+}
+.mode-badge{
+  background:rgba(200,169,106,0.2);
+  color:var(--gold);
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+  border:1px solid var(--gold);
+  display:flex;align-items:center;gap:4px;
+  cursor:pointer;
+  transition:all 0.2s ease;
+}
+.mode-badge:hover{background:var(--gold);color:var(--navy);}
+.mode-badge.admin{background:var(--gold);color:var(--navy);}
+
+main{
+  max-width:900px;margin:0 auto;
+  padding:24px 16px 60px;
+}
+
+.screen{display:none;}
+.screen.active{display:block;animation:fadeIn 0.35s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.screen-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;
+  gap:10px;
+}
+.screen-title{
+  font-family:'Amiri',serif;
+  font-size:26px;
+  color:var(--navy);
+  font-weight:700;
+}
+.back-btn{
+  background:transparent;
+  border:1.5px solid var(--navy);
+  color:var(--navy);
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:700;
+  display:flex;align-items:center;gap:4px;
+}
+.back-btn:hover{background:var(--navy);color:var(--cream);}
+
+/* Subject Cards Grid */
+.subjects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(160px, 1fr));
+  gap:14px;
+  margin-bottom:20px;
+}
+.subject-card{
+  background:var(--paper);
+  border:2px solid var(--border);
+  border-radius:14px;
+  padding:20px 16px;
+  cursor:pointer;
+  transition:all 0.25s ease;
+  text-align:center;
+  position:relative;
+  box-shadow:var(--shadow);
+  min-height:160px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+}
+.subject-card:hover{
+  border-color:var(--gold);
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-lg);
+}
+.subject-icon{
+  font-size:40px;
+  margin-bottom:6px;
+}
+.subject-name{
+  font-weight:700;
+  color:var(--navy);
+  font-size:16px;
+  font-family:'Amiri',serif;
+  line-height:1.3;
+}
+.subject-count{
+  font-size:12px;
+  color:var(--muted);
+  background:var(--cream);
+  padding:3px 10px;
+  border-radius:12px;
+  margin-top:4px;
+}
+.subject-delete{
+  position:absolute;
+  top:8px;left:8px;
+  background:var(--red);
+  color:white;
+  border:none;
+  width:28px;height:28px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:14px;
+  display:none;
+  align-items:center;justify-content:center;
+  font-weight:700;
+}
+body.admin .subject-delete{display:flex;}
+.subject-delete:hover{background:#943838;}
+
+.add-subject-card{
+  background:transparent;
+  border:2px dashed var(--gold);
+  color:var(--gold);
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  min-height:160px;
+  border-radius:14px;
+  font-weight:700;
+  transition:all 0.2s ease;
+  padding:20px;
+}
+body.admin .add-subject-card{display:flex;}
+.add-subject-card:hover{
+  background:rgba(200,169,106,0.1);
+  border-color:var(--navy);
+  color:var(--navy);
+}
+.add-subject-card .plus{font-size:36px;line-height:1;margin-bottom:6px;}
+
+.card{
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:12px 20px;
+  border-radius:10px;
+  border:none;
+  font-family:inherit;font-size:15px;font-weight:700;
+  cursor:pointer;
+  transition:all 0.2s ease;
+  text-align:center;
+}
+.btn-primary{background:var(--navy);color:var(--cream);}
+.btn-primary:hover{background:var(--navy-soft);transform:translateY(-1px);}
+.btn-gold{background:var(--gold);color:var(--navy);}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-outline{background:transparent;color:var(--navy);border:2px solid var(--navy);}
+.btn-outline:hover{background:var(--navy);color:var(--cream);}
+.btn-danger{background:transparent;color:var(--red);border:1px solid var(--red);}
+.btn-danger:hover{background:var(--red);color:white;}
+.btn-sm{padding:8px 14px;font-size:13px;}
+.btn-block{width:100%;}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;}
+
+.quiz-intro{
+  text-align:center;
+  padding:24px 16px;
+}
+.quiz-intro h2{
+  font-family:'Amiri',serif;
+  font-size:26px;
+  color:var(--navy);
+  margin-bottom:10px;
+}
+.quiz-intro p{color:var(--muted);margin-bottom:20px;}
+.stats{
+  display:flex;justify-content:center;gap:30px;
+  margin:20px 0;
+  flex-wrap:wrap;
+}
+.stat{text-align:center;}
+.stat-num{
+  font-family:'Amiri',serif;
+  font-size:32px;font-weight:700;
+  color:var(--gold);
+  display:block;
+}
+.stat-label{font-size:13px;color:var(--muted);}
+
+.progress-bar{
+  background:var(--border);
+  height:8px;
+  border-radius:4px;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+.progress-fill{
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  height:100%;
+  width:0%;
+  transition:width 0.4s ease;
+  border-radius:4px;
+}
+.question-num{
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+.question-text{
+  font-size:18px;
+  font-weight:500;
+  color:var(--navy);
+  margin-bottom:20px;
+  line-height:1.7;
+}
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+.option{
+  background:var(--cream);
+  border:2px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  cursor:pointer;
+  transition:all 0.2s ease;
+  font-family:inherit;font-size:15px;
+  text-align:right;
+  color:var(--ink);
+  display:flex;align-items:center;gap:12px;
+}
+.option:hover:not(.disabled){
+  border-color:var(--gold);
+  background:var(--paper);
+  transform:translateX(-3px);
+}
+.option-letter{
+  width:32px;height:32px;
+  background:var(--navy);
+  color:var(--cream);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;
+  flex-shrink:0;
+}
+.option.correct{background:#e8f5ec;border-color:var(--green);color:var(--green);}
+.option.correct .option-letter{background:var(--green);}
+.option.wrong{background:#fae8e8;border-color:var(--red);color:var(--red);}
+.option.wrong .option-letter{background:var(--red);}
+.option.disabled{cursor:not-allowed;}
+
+.feedback{
+  padding:14px;
+  border-radius:10px;
+  margin-bottom:16px;
+  font-weight:500;
+  animation:slideDown 0.3s ease;
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+.feedback.correct{background:#e8f5ec;color:var(--green);border-right:4px solid var(--green);}
+.feedback.wrong{background:#fae8e8;color:var(--red);border-right:4px solid var(--red);}
+
+.result-screen{text-align:center;padding:30px 20px;}
+.result-icon{font-size:60px;margin-bottom:10px;}
+.result-score{
+  font-family:'Amiri',serif;
+  font-size:48px;
+  color:var(--navy);
+  font-weight:700;
+}
+.result-text{
+  font-size:16px;
+  color:var(--muted);
+  margin:10px 0 25px;
+}
+
+.question-item{
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-right:4px solid var(--gold);
+  border-radius:12px;
+  padding:16px;
+  margin-bottom:10px;
+  box-shadow:var(--shadow);
+}
+.question-item-text{
+  font-weight:700;
+  color:var(--navy);
+  font-size:15px;
+  margin-bottom:8px;
+}
+.question-item-answer{
+  font-size:13px;
+  color:var(--green);
+  font-weight:700;
+  margin-top:4px;
+}
+.question-item-actions{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:10px;
+}
+
+.form-group{margin-bottom:14px;}
+.form-group label{
+  display:block;
+  font-weight:700;
+  font-size:14px;
+  color:var(--navy);
+  margin-bottom:6px;
+}
+.form-group input,
+.form-group textarea{
+  width:100%;
+  padding:12px;
+  border:1.5px solid var(--border);
+  border-radius:8px;
+  font-family:inherit;font-size:15px;
+  background:var(--cream);
+  color:var(--ink);
+  resize:vertical;
+  transition:border-color 0.2s ease;
+}
+.form-group input:focus,
+.form-group textarea:focus{
+  outline:none;
+  border-color:var(--gold);
+  background:var(--paper);
+}
+.options-input{display:flex;flex-direction:column;gap:8px;}
+.option-row{
+  display:flex;align-items:center;gap:8px;
+}
+.option-row input[type="radio"]{
+  width:20px;height:20px;
+  accent-color:var(--gold);
+  flex-shrink:0;
+}
+.option-row input[type="text"]{flex:1;}
+.helper-text{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.empty{
+  text-align:center;
+  padding:40px 20px;
+  color:var(--muted);
+}
+.empty-icon{font-size:48px;margin-bottom:10px;opacity:0.4;}
+
+.modal-bg{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(15,30,61,0.6);
+  display:none;
+  align-items:center;justify-content:center;
+  z-index:100;
+  padding:20px;
+  animation:fadeIn 0.2s ease;
+}
+.modal-bg.active{display:flex;}
+.modal{
+  background:var(--paper);
+  border-radius:14px;
+  padding:24px;
+  max-width:500px;
+  width:100%;
+  max-height:90vh;
+  overflow-y:auto;
+  box-shadow:var(--shadow-lg);
+  animation:slideUp 0.3s ease;
+}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal h3{
+  font-family:'Amiri',serif;
+  color:var(--navy);
+  font-size:22px;
+  margin-bottom:16px;
+  padding-bottom:10px;
+  border-bottom:2px solid var(--gold);
+}
+.lock-icon{
+  text-align:center;
+  font-size:48px;
+  margin-bottom:10px;
+}
+
+.toast{
+  position:fixed;
+  bottom:30px;left:50%;
+  transform:translateX(-50%);
+  background:var(--navy);
+  color:var(--cream);
+  padding:12px 24px;
+  border-radius:30px;
+  box-shadow:var(--shadow-lg);
+  z-index:200;
+  opacity:0;
+  transition:opacity 0.3s ease, transform 0.3s ease;
+  pointer-events:none;
+  font-weight:500;
+  font-size:14px;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-10px);}
+
+.icon-picker{
+  display:grid;
+  grid-template-columns:repeat(6, 1fr);
+  gap:6px;
+  margin-top:8px;
+}
+.icon-option{
+  background:var(--cream);
+  border:2px solid var(--border);
+  border-radius:8px;
+  padding:8px;
+  cursor:pointer;
+  font-size:22px;
+  text-align:center;
+  transition:all 0.2s ease;
+}
+.icon-option.selected{
+  border-color:var(--gold);
+  background:var(--gold-light);
+  transform:scale(1.1);
+}
+
+.admin-only{display:none;}
+body.admin .admin-only{display:flex;}
+body.admin .admin-only-block{display:block;}
+
+@media(max-width:500px){
+  .brand-text h1{font-size:20px;}
+  .question-text{font-size:16px;}
+  .stat-num{font-size:26px;}
+  .stats{gap:18px;}
+  .subjects-grid{grid-template-columns:repeat(2, 1fr);gap:10px;}
+  .subject-card{min-height:140px;padding:14px 10px;}
+  .subject-icon{font-size:32px;}
+  .subject-name{font-size:14px;}
+  .screen-title{font-size:22px;}
+}
+
+/* دعم النص ثنائي الاتجاه (عربي + إنكليزي) */
+.question-text,
+.option span:last-child,
+.subject-name,
+.question-item-text,
+.question-item-answer,
+.feedback{
+  unicode-bidi:plaintext;
+}
+.bidi{
+  unicode-bidi:plaintext;
+  text-align:start;
+}
+/* للمعادلات والرموز التقنية */
+.question-text{
+  direction:rtl;
+  unicode-bidi:plaintext;
+}
+/* تحسين عرض الخيارات الإنكليزية */
+.option{
+  unicode-bidi:plaintext;
+}
+/* خط مناسب للأرقام والرموز الإنكليزية */
+@font-face{
+  font-family:'EngFix';
+  src:local('Segoe UI'),local('Arial');
+}
+.question-text, .option, .subject-name, .question-item-text, .question-item-answer{
+  font-family:'Tajawal', 'Segoe UI', 'Arial', sans-serif;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo" onclick="goHome()">م</div>
+    <div class="brand-text" onclick="goHome()">
+      <h1>منصة المهندس مصطفى جاسم</h1>
+      <p>اختبارات MCQ للطلبة الهندسيين</p>
+    </div>
+    <div class="mode-badge" id="mode-badge" onclick="toggleAdmin()">
+      <span id="mode-icon">🔒</span>
+      <span id="mode-text">طالب</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME: Subjects Grid -->
+  <section class="screen active" id="screen-home">
+    <div style="background:linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);color:var(--cream);padding:20px;border-radius:14px;margin-bottom:20px;text-align:center;border:2px solid var(--gold);box-shadow:var(--shadow-lg);position:relative;overflow:hidden;">
+      <div style="font-family:'Amiri',serif;font-size:22px;color:var(--gold);font-weight:700;margin-bottom:6px;">
+        ✦ أهلاً بطلاب الهندسة ✦
+      </div>
+      <div style="font-size:14px;color:var(--gold-light);line-height:1.7;">
+        منصة المهندس مصطفى جاسم<br>
+        <span style="font-size:12px;opacity:0.85;">للتواصل: تليجرام @A2025shop</span>
+      </div>
+    </div>
+    <div class="screen-header">
+      <div class="screen-title">📚 اختر المادة</div>
+    </div>
+    <div class="subjects-grid" id="subjects-grid"></div>
+  </section>
+
+  <!-- SUBJECT: Quiz Start + Questions Management -->
+  <section class="screen" id="screen-subject">
+    <div class="screen-header">
+      <div class="screen-title" id="subject-title">المادة</div>
+      <button class="back-btn" onclick="goHome()">← رجوع</button>
+    </div>
+
+    <div class="card">
+      <div class="quiz-intro">
+        <div id="subject-icon-big" style="font-size:50px;margin-bottom:10px;">📘</div>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-num" id="total-questions">0</span>
+            <span class="stat-label">سؤال متوفر</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="best-score">-</span>
+            <span class="stat-label">أعلى نتيجة</span>
+          </div>
+        </div>
+        <div class="btn-row" style="justify-content:center;">
+          <button class="btn btn-primary" onclick="startQuiz()">▶ ابدأ الاختبار</button>
+          <button class="btn btn-gold admin-only" onclick="openAddMCQ()">➕ إضافة سؤال</button>
+        </div>
+        <div style="margin-top:14px;" class="admin-only-block">
+          <button class="btn btn-outline btn-sm" onclick="toggleManageView()">📋 إدارة الأسئلة</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="manage-section" style="display:none;">
+      <div class="card">
+        <h3 style="font-family:'Amiri',serif;color:var(--navy);margin-bottom:14px;">أسئلة هذه المادة</h3>
+        <div id="manage-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="screen-quiz">
+    <div class="card">
+      <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+      <div class="question-num" id="q-num"></div>
+      <div class="question-text" id="q-text"></div>
+      <div class="options" id="q-options"></div>
+      <div id="q-feedback"></div>
+      <button class="btn btn-primary btn-block" id="next-btn" onclick="nextQuestion()" style="display:none;">السؤال التالي ←</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="screen-result">
+    <div class="card">
+      <div class="result-screen">
+        <div class="result-icon" id="result-icon">🎉</div>
+        <div class="result-score" id="result-score">0/0</div>
+        <div class="result-text" id="result-text"></div>
+        <div class="btn-row" style="justify-content:center;">
+          <button class="btn btn-primary" onclick="startQuiz()">إعادة الاختبار</button>
+          <button class="btn btn-outline" onclick="backToSubject()">رجوع</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal: Login -->
+<div class="modal-bg" id="modal-login">
+  <div class="modal">
+    <div class="lock-icon">🔐</div>
+    <h3 style="text-align:center;">دخول وضع الإدارة</h3>
+    <div class="form-group">
+      <label>كلمة السر</label>
+      <input type="password" id="admin-password" placeholder="أدخل كلمة السر" onkeydown="if(event.key==='Enter')tryLogin()">
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="tryLogin()">دخول</button>
+      <button class="btn btn-outline" onclick="closeModal('modal-login')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add Subject -->
+<div class="modal-bg" id="modal-subject">
+  <div class="modal">
+    <h3>➕ إضافة مادة جديدة</h3>
+    <div class="form-group">
+      <label>اسم المادة</label>
+      <input type="text" id="new-subject-name" placeholder="مثلاً: ديناميكا إنشائية">
+    </div>
+    <div class="form-group">
+      <label>اختر أيقونة</label>
+      <div class="icon-picker" id="icon-picker"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="saveSubject()">حفظ المادة</button>
+      <button class="btn btn-outline" onclick="closeModal('modal-subject')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add MCQ -->
+<div class="modal-bg" id="modal-mcq">
+  <div class="modal">
+    <h3>➕ إضافة سؤال MCQ</h3>
+    <div class="form-group">
+      <label>نص السؤال</label>
+      <textarea id="new-q-text" rows="3" placeholder="اكتب السؤال هنا..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>الخيارات (اختر الإجابة الصحيحة)</label>
+      <div class="options-input">
+        <div class="option-row">
+          <input type="radio" name="correct" value="0" checked>
+          <input type="text" id="opt-0" placeholder="الخيار الأول">
+        </div>
+        <div class="option-row">
+          <input type="radio" name="correct" value="1">
+          <input type="text" id="opt-1" placeholder="الخيار الثاني">
+        </div>
+        <div class="option-row">
+          <input type="radio" name="correct" value="2">
+          <input type="text" id="opt-2" placeholder="الخيار الثالث">
+        </div>
+        <div class="option-row">
+          <input type="radio" name="correct" value="3">
+          <input type="text" id="opt-3" placeholder="الخيار الرابع">
+        </div>
+      </div>
+      <p class="helper-text">حدد الإجابة الصحيحة بالنقر على الدائرة</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="saveMCQ()">حفظ السؤال</button>
+      <button class="btn btn-outline" onclick="closeModal('modal-mcq')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Confirm -->
+<div class="modal-bg" id="modal-confirm">
+  <div class="modal">
+    <div class="lock-icon">⚠️</div>
+    <h3 style="text-align:center;">تأكيد الحذف</h3>
+    <p style="text-align:center;color:var(--muted);margin-bottom:20px;font-size:15px;" id="confirm-text">هل تريد الحذف؟</p>
+    <div class="btn-row" style="justify-content:center;">
+      <button class="btn" id="confirm-yes" style="background:var(--red);color:white;border:none;">نعم، احذف</button>
+      <button class="btn btn-outline" onclick="closeModal('modal-confirm')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer style="background:var(--navy);color:var(--cream);padding:24px 16px;text-align:center;border-top:3px solid var(--gold);margin-top:40px;">
+  <div style="max-width:900px;margin:0 auto;">
+    <div style="font-family:'Amiri',serif;font-size:18px;font-weight:700;color:var(--gold);margin-bottom:6px;">
+      المهندس مصطفى جاسم
+    </div>
+    <div style="font-size:13px;color:var(--gold-light);margin-bottom:14px;">
+      مواد دراسية وملازم هندسية
+    </div>
+    <a href="https://t.me/A2025shop" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--navy);padding:10px 20px;border-radius:30px;text-decoration:none;font-weight:700;font-size:14px;transition:transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.13-.05-.18-.06-.05-.16-.04-.23-.02-.1.02-1.59 1.01-4.5 2.96-.43.29-.81.44-1.16.43-.38-.01-1.12-.22-1.66-.4-.67-.22-1.2-.33-1.15-.7.02-.19.29-.39.78-.59 3.07-1.34 5.12-2.22 6.14-2.65 2.93-1.22 3.53-1.43 3.93-1.44.09 0 .27.02.39.12.09.08.15.19.16.32.02.13.02.21.03.27z"/></svg>
+      <span>تليجرام: @A2025shop</span>
+    </a>
+    <div style="font-size:11px;color:rgba(232,212,168,0.6);margin-top:14px;letter-spacing:0.5px;">
+      © جميع الحقوق محفوظة
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============================================
+// 🔑 كلمة سر وضع المدير:
+const ADMIN_PASSWORD = "Manal2001";
+// ============================================
+
+const ICONS = ['📘','📗','📕','📙','📓','🏗️','🏛️','⚙️','🔧','📐','📏','🧮','💧','🌊','🏞️','🧪','⚡','🔬','📊','📈','🎓','✏️','📝','📚'];
+
+// المواد الافتراضية (راح تظهر أول مرة، بعدين تكدر تحذفها)
+const DEFAULT_SUBJECTS = [
+  {
+    id: 's1',
+    name: 'ديناميكا إنشائية',
+    icon: '🏗️',
+    questions: [
+      {q:"معادلة الحركة الأساسية في الديناميكا الإنشائية هي:",opts:["F = ma","m·ẍ + c·ẋ + k·x = F(t)","σ = E·ε","V = IR"],correct:1},
+      {q:"التردد الطبيعي (Natural Frequency) ω يعطى بالعلاقة:",opts:["ω = √(k/m)","ω = k·m","ω = m/k","ω = k+m"],correct:0},
+      {q:"ظاهرة الرنين (Resonance) تحدث عندما:",opts:["التردد المطبق = نصف التردد الطبيعي","التردد المطبق = التردد الطبيعي","التردد المطبق = ضعف التردد الطبيعي","لا علاقة بين الترددين"],correct:1}
+    ]
+  },
+  {
+    id: 's2',
+    name: 'الخرسانة المسلحة',
+    icon: '🏛️',
+    questions: [
+      {q:"الإجهاد المسموح به للخرسانة في الانضغاط حسب ACI:",opts:["0.45 fc'","0.35 fc'","0.55 fc'","0.65 fc'"],correct:0},
+      {q:"الحد الأدنى لقطر حديد التسليح الرئيسي في الأعمدة:",opts:["8 mm","10 mm","12 mm","16 mm"],correct:2},
+      {q:"معامل الأمان للأحمال الحية (Live Load) حسب ACI 318:",opts:["1.2","1.4","1.6","1.8"],correct:2}
+    ]
+  },
+  {
+    id: 's3',
+    name: 'العناصر المحددة FEM',
+    icon: '📐',
+    questions: [
+      {q:"العنصر الأساسي في FEM يتكون من:",opts:["العقدة فقط","العنصر فقط","العقدة والعنصر","المصفوفة فقط"],correct:2},
+      {q:"عنصر القضيب (Bar Element) يحمل:",opts:["قوى محورية فقط","قوى عرضية فقط","عزوم انحناء فقط","الكل"],correct:0}
+    ]
+  }
+];
+
+// تحميل البيانات
+let subjects = JSON.parse(localStorage.getItem('subjects')) || DEFAULT_SUBJECTS;
+let bestScores = JSON.parse(localStorage.getItem('bestScores')) || {};
+let isAdmin = false;
+let currentSubjectId = null;
+let selectedIcon = ICONS[0];
+
+let currentQuiz = [], currentIndex = 0, currentScore = 0, answered = false;
+
+function save(){
+  localStorage.setItem('subjects', JSON.stringify(subjects));
+  localStorage.setItem('bestScores', JSON.stringify(bestScores));
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+function customConfirm(message, onYes){
+  document.getElementById('confirm-text').textContent = message;
+  document.getElementById('modal-confirm').classList.add('active');
+  const yesBtn = document.getElementById('confirm-yes');
+  const newBtn = yesBtn.cloneNode(true);
+  yesBtn.parentNode.replaceChild(newBtn, yesBtn);
+  newBtn.addEventListener('click', ()=>{
+    closeModal('modal-confirm');
+    onYes();
+  });
+}
+
+// === SCREEN NAVIGATION ===
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goHome(){
+  currentSubjectId = null;
+  showScreen('home');
+  renderSubjects();
+}
+
+// === ADMIN MODE ===
+function toggleAdmin(){
+  if(isAdmin){
+    customConfirm('الخروج من وضع الإدارة؟', ()=>{
+      isAdmin = false;
+      document.body.classList.remove('admin');
+      document.getElementById('mode-icon').textContent = '🔒';
+      document.getElementById('mode-text').textContent = 'طالب';
+      document.getElementById('mode-badge').classList.remove('admin');
+      goHome();
+      toast('تم الخروج من وضع الإدارة');
+    });
+  } else {
+    document.getElementById('admin-password').value = '';
+    document.getElementById('modal-login').classList.add('active');
+    setTimeout(()=>document.getElementById('admin-password').focus(), 100);
+  }
+}
+
+function tryLogin(){
+  const pw = document.getElementById('admin-password').value;
+  if(pw === ADMIN_PASSWORD){
+    isAdmin = true;
+    document.body.classList.add('admin');
+    document.getElementById('mode-icon').textContent = '🔓';
+    document.getElementById('mode-text').textContent = 'مدير';
+    document.getElementById('mode-badge').classList.add('admin');
+    closeModal('modal-login');
+    renderSubjects();
+    toast('مرحباً بك ✓');
+  } else {
+    toast('كلمة السر خاطئة');
+    document.getElementById('admin-password').value = '';
+  }
+}
+
+// === SUBJECTS ===
+function renderSubjects(){
+  const grid = document.getElementById('subjects-grid');
+  if(subjects.length === 0 && !isAdmin){
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1;"><div class="empty-icon">📭</div><p>لا توجد مواد بعد</p></div>';
+    return;
+  }
+  let html = subjects.map(s=>`
+    <div class="subject-card" onclick="openSubject('${s.id}')">
+      <button class="subject-delete" onclick="event.stopPropagation();deleteSubject('${s.id}')">✕</button>
+      <div class="subject-icon">${s.icon}</div>
+      <div class="subject-name">${s.name}</div>
+      <div class="subject-count">${s.questions.length} سؤال</div>
+    </div>
+  `).join('');
+  // زر إضافة مادة (للمدير فقط - يظهر عبر CSS)
+  html += `
+    <div class="add-subject-card" onclick="openAddSubject()">
+      <div class="plus">+</div>
+      <div>إضافة مادة</div>
+    </div>
+  `;
+  grid.innerHTML = html;
+}
+
+function openAddSubject(){
+  if(!isAdmin){toast('للمدير فقط');return;}
+  document.getElementById('new-subject-name').value = '';
+  selectedIcon = ICONS[0];
+  renderIconPicker();
+  document.getElementById('modal-subject').classList.add('active');
+}
+
+function renderIconPicker(){
+  const picker = document.getElementById('icon-picker');
+  picker.innerHTML = ICONS.map(icon=>`
+    <div class="icon-option ${icon===selectedIcon?'selected':''}" onclick="selectIcon('${icon}')">${icon}</div>
+  `).join('');
+}
+
+function selectIcon(icon){
+  selectedIcon = icon;
+  renderIconPicker();
+}
+
+function saveSubject(){
+  const name = document.getElementById('new-subject-name').value.trim();
+  if(!name){toast('اكتب اسم المادة');return;}
+  const newSubject = {
+    id: 's_' + Date.now(),
+    name: name,
+    icon: selectedIcon,
+    questions: []
+  };
+  subjects.push(newSubject);
+  save();
+  renderSubjects();
+  closeModal('modal-subject');
+  toast('تمت إضافة المادة ✓');
+}
+
+function deleteSubject(id){
+  const subject = subjects.find(s=>s.id===id);
+  if(!subject) return;
+  customConfirm(`حذف مادة "${subject.name}" مع كل أسئلتها؟`, ()=>{
+    subjects = subjects.filter(s=>s.id!==id);
+    delete bestScores[id];
+    save();
+    renderSubjects();
+    toast('تم الحذف ✓');
+  });
+}
+
+function openSubject(id){
+  currentSubjectId = id;
+  const subject = subjects.find(s=>s.id===id);
+  if(!subject) return;
+  document.getElementById('subject-title').textContent = subject.name;
+  document.getElementById('subject-icon-big').textContent = subject.icon;
+  document.getElementById('total-questions').textContent = subject.questions.length;
+  document.getElementById('best-score').textContent = bestScores[id] || '-';
+  document.getElementById('manage-section').style.display = 'none';
+  showScreen('subject');
+}
+
+// === QUIZ ===
+function startQuiz(){
+  const subject = subjects.find(s=>s.id===currentSubjectId);
+  if(!subject || subject.questions.length === 0){
+    toast('لا توجد أسئلة في هذه المادة');
+    return;
+  }
+  currentQuiz = [...subject.questions].sort(()=>Math.random()-0.5);
+  currentIndex = 0;
+  currentScore = 0;
+  showScreen('quiz');
+  showQuestion();
+}
+
+function showQuestion(){
+  answered = false;
+  const q = currentQuiz[currentIndex];
+  document.getElementById('q-num').textContent = `السؤال ${currentIndex+1} من ${currentQuiz.length}`;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('progress').style.width = ((currentIndex)/currentQuiz.length*100)+'%';
+  document.getElementById('q-feedback').innerHTML = '';
+  document.getElementById('next-btn').style.display = 'none';
+  
+  const optsHtml = q.opts.map((opt, i)=>{
+    const letter = ['أ','ب','ج','د'][i];
+    return `<button class="option" onclick="answer(${i})"><span class="option-letter">${letter}</span><span>${opt}</span></button>`;
+  }).join('');
+  document.getElementById('q-options').innerHTML = optsHtml;
+}
+
+function answer(i){
+  if(answered) return;
+  answered = true;
+  const q = currentQuiz[currentIndex];
+  const opts = document.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  
+  if(i === q.correct){
+    opts[i].classList.add('correct');
+    currentScore++;
+    document.getElementById('q-feedback').innerHTML = '<div class="feedback correct">✓ إجابة صحيحة! أحسنت</div>';
+  } else {
+    opts[i].classList.add('wrong');
+    opts[q.correct].classList.add('correct');
+    document.getElementById('q-feedback').innerHTML = `<div class="feedback wrong">✗ إجابة خاطئة. الإجابة الصحيحة: ${q.opts[q.correct]}</div>`;
+  }
+  
+  document.getElementById('next-btn').style.display = 'block';
+  if(currentIndex === currentQuiz.length-1){
+    document.getElementById('next-btn').textContent = 'عرض النتيجة 🏆';
+  } else {
+    document.getElementById('next-btn').textContent = 'السؤال التالي ←';
+  }
+}
+
+function nextQuestion(){
+  currentIndex++;
+  if(currentIndex >= currentQuiz.length){
+    showResult();
+  } else {
+    showQuestion();
+  }
+}
+
+function showResult(){
+  showScreen('result');
+  const total = currentQuiz.length;
+  const pct = Math.round(currentScore/total*100);
+  document.getElementById('result-score').textContent = `${currentScore}/${total}`;
+  
+  let icon = '🎉', text = 'ممتاز جداً!';
+  if(pct === 100){icon='🏆';text='علامة كاملة! بطل!';}
+  else if(pct >= 80){icon='🎉';text='ممتاز جداً!';}
+  else if(pct >= 60){icon='👍';text='جيد، استمر بالمذاكرة';}
+  else if(pct >= 40){icon='📚';text='تحتاج مراجعة أكثر';}
+  else {icon='💪';text='لا تستسلم، حاول مرة أخرى';}
+  
+  document.getElementById('result-icon').textContent = icon;
+  document.getElementById('result-text').textContent = `${text} (${pct}%)`;
+  
+  const prev = bestScores[currentSubjectId];
+  if(!prev || pct > parseInt(prev)){
+    bestScores[currentSubjectId] = pct + '%';
+    save();
+  }
+}
+
+function backToSubject(){
+  openSubject(currentSubjectId);
+}
+
+// === MANAGE QUESTIONS ===
+function toggleManageView(){
+  const section = document.getElementById('manage-section');
+  if(section.style.display === 'none'){
+    section.style.display = 'block';
+    renderManageList();
+  } else {
+    section.style.display = 'none';
+  }
+}
+
+function renderManageList(){
+  const subject = subjects.find(s=>s.id===currentSubjectId);
+  if(!subject) return;
+  const container = document.getElementById('manage-list');
+  if(subject.questions.length === 0){
+    container.innerHTML = '<div class="empty"><div class="empty-icon">📭</div><p>لا توجد أسئلة بعد. اضغط "إضافة سؤال" لتبدأ.</p></div>';
+    return;
+  }
+  container.innerHTML = subject.questions.map((q, i)=>`
+    <div class="question-item">
+      <div class="question-item-text">${i+1}. ${q.q}</div>
+      <div class="question-item-answer">✓ الإجابة: ${q.opts[q.correct]}</div>
+      <div class="question-item-actions">
+        <button class="btn btn-danger btn-sm" onclick="deleteMCQ(${i})">🗑 حذف</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openAddMCQ(){
+  if(!isAdmin){toast('للمدير فقط');return;}
+  document.getElementById('new-q-text').value = '';
+  ['opt-0','opt-1','opt-2','opt-3'].forEach(id=>document.getElementById(id).value='');
+  document.querySelector('input[name="correct"][value="0"]').checked = true;
+  document.getElementById('modal-mcq').classList.add('active');
+}
+
+function saveMCQ(){
+  const qText = document.getElementById('new-q-text').value.trim();
+  const opts = [0,1,2,3].map(i=>document.getElementById('opt-'+i).value.trim());
+  const correct = parseInt(document.querySelector('input[name="correct"]:checked').value);
+  
+  if(!qText){toast('اكتب نص السؤال');return;}
+  if(opts.some(o=>!o)){toast('املأ جميع الخيارات');return;}
+  
+  const subject = subjects.find(s=>s.id===currentSubjectId);
+  if(!subject) return;
+  subject.questions.push({q:qText, opts, correct});
+  save();
+  closeModal('modal-mcq');
+  toast('تمت إضافة السؤال ✓');
+  document.getElementById('total-questions').textContent = subject.questions.length;
+  if(document.getElementById('manage-section').style.display === 'block'){
+    renderManageList();
+  }
+}
+
+function deleteMCQ(i){
+  if(!isAdmin) return;
+  customConfirm('حذف هذا السؤال؟', ()=>{
+    const subject = subjects.find(s=>s.id===currentSubjectId);
+    if(!subject) return;
+    subject.questions.splice(i, 1);
+    save();
+    renderManageList();
+    document.getElementById('total-questions').textContent = subject.questions.length;
+    toast('تم الحذف ✓');
+  });
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove('active');
+}
+
+document.querySelectorAll('.modal-bg').forEach(bg=>{
+  bg.addEventListener('click', e=>{
+    if(e.target === bg) bg.classList.remove('active');
+  });
+});
+
+// === INIT ===
+renderSubjects();
+</script>
+</body>
+</html>
